@@ -3104,6 +3104,60 @@ GI.TENSE_SIGNALS = [
   T('fut').ex = ['__I promise__ I **will help** you.', 'Look at those clouds — it **is going to rain** __soon__.', 'We **are going to visit** Malaysia __next month__.'];
   T('cond').ex = ['__If__ you **study**, you **will pass**.', '__If__ I **had** wings, I **would fly**.', '__Unless__ it **stops** raining, we **will not go** out.'];
 })();
+
+/* ===== Tricky Subjects (Who Decides? mini-game) — 9 trap types from the mums' group singular/plural set · NEW sentences =====
+   [sentence, answer, [cross ×2], last wrong, head word(s), subject phrase, trap, number, why cross 2, why last] */
+GI.TRICKY_TRAPS = {
+  but: ['✂️', 'but / except', 'Cover the <b>but / except</b> phrase. The word <b>before</b> it decides.'],
+  nor: ['↔️', 'either … or / neither … nor', 'The noun <b>nearest the verb</b> decides.'],
+  part: ['🍕', 'half / most / some / ⅔ of …', 'Look at the noun <b>after “of”</b>: one thing → singular · many things → plural.'],
+  pair: ['👖', 'pair words', 'trousers / scissors / spectacles → <b>plural</b>. But <b>a pair of …</b> → one pair → singular.'],
+  of: ['🔗', 'the ___ of …', 'The <b>first noun</b> decides (the cost of, the number of, one of). Cover “of …”. Careful: <b>A number of</b> = many → plural.'],
+  one: ['🍟', 'one thing or two?', 'Two nouns used as <b>one</b> thing or <b>one</b> person → singular (fish and chips, my friend and classmate). Two “the”s → two people → plural.'],
+  what: ['💭', 'What … / -ing … as subject', 'A <b>What …</b> clause or an <b>-ing</b> action is ONE idea → singular.'],
+  unc: ['💧', 'always singular nouns', 'news, luggage, information, furniture, advice, mathematics → always <b>singular</b>.'],
+  each: ['☝️', 'each / every / either / neither of', 'each of, every one of, either of, neither of = <b>one</b> of them → singular.'],
+};
+GI.TRICKY_SPEC = [
+  ['Everybody but the twins ___ brought a packed lunch today.', 'has', ['is', 'are'], 'have', 'Everybody', 'Everybody', 'but', 'singular', 'brought needs has / have → ~~is~~ ~~are~~', 'cover [[but the twins]] → [[Everybody]] is singular → ~~have~~'],
+  ['All the cakes but one ___ sold out by noon yesterday.', 'were', ['is', 'are'], 'was', 'cakes', 'All the cakes', 'but', 'plural', '[[yesterday]] → past → ~~is~~ ~~are~~', 'cover [[but one]] → [[All the cakes]] → plural → ~~was~~'],
+  ['Nobody except the coach ___ the secret plan.', 'knows', ['knowing', 'have known'], 'know', 'Nobody', 'Nobody', 'but', 'singular', '~~knowing~~ needs a helper verb · ~~have known~~ is plural', 'cover [[except the coach]] → [[Nobody]] is singular → ~~know~~'],
+  ['All of the pupils except Leo ___ going on the trip next week.', 'are', ['was', 'were'], 'is', 'pupils', 'All of the pupils', 'but', 'plural', '[[next week]] is still to come → ~~was~~ ~~were~~', 'cover [[except Leo]] → [[All of the pupils]] → plural → ~~is~~'],
+  ['Either my sisters or my mother ___ going to fetch me today.', 'is', ['was', 'were'], 'are', 'mother', 'my mother', 'nor', 'singular', '[[today]] → present → ~~was~~ ~~were~~', 'nearest the verb: [[my mother]] → singular → ~~are~~'],
+  ['Neither Mia nor her friends ___ heard the news yet.', 'have', ['is', 'are'], 'has', 'friends', 'her friends', 'nor', 'plural', 'heard needs has / have → ~~is~~ ~~are~~', 'nearest the verb: [[her friends]] → plural → ~~has~~'],
+  ['Neither my parents nor I ___ fond of spicy food.', 'am', ['is', 'was'], 'are', 'I', 'I', 'nor', 'I → am', '~~is~~ never goes with I · no past clue → ~~was~~', 'nearest the verb: [[I]] → am → ~~are~~'],
+  ['Either the teacher or the pupils ___ to blame for the mess yesterday.', 'were', ['is', 'are'], 'was', 'pupils', 'the pupils', 'nor', 'plural', '[[yesterday]] → past → ~~is~~ ~~are~~', 'nearest the verb: [[the pupils]] → plural → ~~was~~'],
+  ['Half of the pizza ___ gone before Dad came home.', 'was', ['is', 'are'], 'were', 'pizza', 'Half of the pizza', 'part', 'singular', '[[came]] → past → ~~is~~ ~~are~~', 'half of + [[the pizza]] (one thing) → singular → ~~were~~'],
+  ['Half of the guests ___ already arrived.', 'have', ['is', 'are'], 'has', 'guests', 'Half of the guests', 'part', 'plural', 'arrived needs has / have → ~~is~~ ~~are~~', 'half of + [[the guests]] (many people) → plural → ~~has~~'],
+  ['Some of the milk in the fridge ___ turned sour.', 'has', ['is', 'are'], 'have', 'milk', 'Some of the milk', 'part', 'singular', 'turned needs has / have → ~~is~~ ~~are~~', 'some of + [[the milk]] (uncountable) → singular; the fridge is extra → ~~have~~'],
+  ['Two thirds of the bananas ___ eaten by the monkeys last night.', 'were', ['is', 'are'], 'was', 'bananas', 'Two thirds of the bananas', 'part', 'plural', '[[last night]] → past → ~~is~~ ~~are~~', 'two thirds of + [[the bananas]] (many) → plural → ~~was~~'],
+  ['A lot of the sand on the beach ___ washed away by the storm last week.', 'was', ['is', 'are'], 'were', 'sand', 'A lot of the sand', 'part', 'singular', '[[last week]] → past → ~~is~~ ~~are~~', 'a lot of + [[the sand]] (uncountable) → singular → ~~were~~'],
+  ['Leo\'s new pair of shoes ___ too tight.', 'is', ['has', 'have'], 'are', 'pair', 'Leo\'s new pair', 'pair', 'singular', 'too tight needs is / are → ~~has~~ ~~have~~', 'the subject is [[a pair]] → one pair → singular → ~~are~~'],
+  ['These scissors ___ not sharp enough to cut cardboard.', 'are', ['has', 'have'], 'is', 'scissors', 'These scissors', 'pair', 'plural', 'sharp needs is / are → ~~has~~ ~~have~~', '[[scissors]] (no “pair of”) is always plural → ~~is~~'],
+  ['My trousers ___ torn when I fell off my bike yesterday.', 'were', ['is', 'are'], 'was', 'trousers', 'My trousers', 'pair', 'plural', '[[yesterday]] → past → ~~is~~ ~~are~~', '[[trousers]] is always plural → ~~was~~'],
+  ['A pair of binoculars ___ found on the bus last night.', 'was', ['is', 'are'], 'were', 'pair', 'A pair', 'pair', 'singular', '[[last night]] → past → ~~is~~ ~~are~~', 'the subject is [[A pair]] → one pair → singular → ~~were~~'],
+  ['The cost of the new uniforms ___ gone up.', 'has', ['is', 'are'], 'have', 'cost', 'The cost', 'of', 'singular', 'gone needs has / have → ~~is~~ ~~are~~', 'cover [[of the new uniforms]] → [[The cost]] → singular → ~~have~~'],
+  ['The smell of fried onions ___ filling the kitchen now.', 'is', ['was', 'were'], 'are', 'smell', 'The smell', 'of', 'singular', '[[now]] → present → ~~was~~ ~~were~~', 'cover [[of fried onions]] → [[The smell]] → singular → ~~are~~'],
+  ['One of my classmates ___ to Japan every December.', 'goes', ['went', 'going'], 'go', 'One', 'One', 'of', 'singular', '[[every December]] → a habit → ~~went~~; ~~going~~ needs a helper', 'cover [[of my classmates]] → [[One]] → singular → ~~go~~'],
+  ['The number of visitors to the zoo ___ risen this year.', 'has', ['is', 'are'], 'have', 'number', 'The number', 'of', 'singular', 'risen needs has / have → ~~is~~ ~~are~~', '[[The number]] of … → one number → singular → ~~have~~'],
+  ['A number of pupils ___ absent from school yesterday.', 'were', ['is', 'are'], 'was', 'pupils', 'A number of pupils', 'of', 'plural', '[[yesterday]] → past → ~~is~~ ~~are~~', '[[A number of]] = many → many pupils → plural → ~~was~~'],
+  ['Fish and chips ___ my favourite meal.', 'is', ['was', 'were'], 'are', 'Fish', 'Fish and chips', 'one', 'singular', 'my favourite now → ~~was~~ ~~were~~', '[[Fish and chips]] is ONE meal → singular → ~~are~~'],
+  ['My best friend and classmate, Mia, ___ coming to my party.', 'is', ['was', 'were'], 'are', 'friend', 'My best friend and classmate', 'one', 'singular', 'the party is still to come → ~~was~~ ~~were~~', 'friend and classmate = ONE person (Mia) → singular → ~~are~~'],
+  ['The singer and songwriter ___ arriving at the airport tomorrow.', 'is', ['was', 'were'], 'are', 'singer', 'The singer and songwriter', 'one', 'singular', '[[tomorrow]] → present continuous for a plan → ~~was~~ ~~were~~', 'only ONE “the” → one person who sings and writes songs → singular → ~~are~~'],
+  ['The singer and the drummer ___ arriving at the airport tomorrow.', 'are', ['was', 'were'], 'is', 'singer', 'The singer and the drummer', 'one', 'plural', '[[tomorrow]] → present continuous for a plan → ~~was~~ ~~were~~', 'TWO “the”s → two different people → plural → ~~is~~'],
+  ['What the pupils need most ___ more sleep.', 'is', ['was', 'were'], 'are', 'What', 'What the pupils need most', 'what', 'singular', '[[need]] → present → ~~was~~ ~~were~~', 'the subject is the [[What …]] clause → one idea → singular → ~~are~~ (pupils is not the subject)'],
+  ['Collecting stamps ___ been Grandpa\'s hobby for many years.', 'has', ['is', 'are'], 'have', 'Collecting', 'Collecting stamps', 'what', 'singular', '[[for many years]] + been → has / have → ~~is~~ ~~are~~', '[[Collecting]] stamps is ONE activity → singular → ~~have~~'],
+  ['Eating too many sweets ___ bad for your teeth.', 'is', ['was', 'were'], 'are', 'Eating', 'Eating too many sweets', 'what', 'singular', 'a fact that is always true → ~~was~~ ~~were~~', '[[Eating]] … is ONE activity (not the sweets) → singular → ~~are~~'],
+  ['What happened to the missing keys ___ still a mystery.', 'is', ['was', 'were'], 'are', 'What', 'What happened to the missing keys', 'what', 'singular', '[[still]] a mystery now → ~~was~~ ~~were~~', 'the [[What …]] clause is the subject → singular → ~~are~~'],
+  ['The news about the floods ___ shocking when we heard it yesterday.', 'was', ['is', 'are'], 'were', 'news', 'The news', 'unc', 'singular', '[[yesterday]] → past → ~~is~~ ~~are~~', '[[news]] ends in -s but is always singular → ~~were~~'],
+  ['All the luggage ___ been loaded onto the plane.', 'has', ['is', 'are'], 'have', 'luggage', 'All the luggage', 'unc', 'singular', 'been needs has / have → ~~is~~ ~~are~~', '[[luggage]] is uncountable → singular, even with “All” → ~~have~~'],
+  ['The information on these websites ___ not always correct.', 'is', ['has', 'have'], 'are', 'information', 'The information', 'unc', 'singular', 'correct needs is / are → ~~has~~ ~~have~~', '[[information]] is uncountable → singular; websites is extra → ~~are~~'],
+  ['Mathematics ___ my favourite subject this year.', 'is', ['has', 'have'], 'are', 'Mathematics', 'Mathematics', 'unc', 'singular', 'my favourite subject needs is / are → ~~has~~ ~~have~~', 'school subjects ending in -ics ([[Mathematics]]) are singular → ~~are~~'],
+  ['Each of the boys ___ given a medal at the prize-giving yesterday.', 'was', ['is', 'are'], 'were', 'Each', 'Each', 'each', 'singular', '[[yesterday]] → past → ~~is~~ ~~are~~', 'cover [[of the boys]] → [[Each]] → singular → ~~were~~'],
+  ['Every one of these questions ___ a trap in it.', 'has', ['is', 'are'], 'have', 'one', 'Every one', 'each', 'singular', '“a trap in it” needs has / have → ~~is~~ ~~are~~', 'cover [[of these questions]] → [[Every one]] → singular → ~~have~~'],
+  ['Neither of the answers ___ correct.', 'is', ['has', 'have'], 'are', 'Neither', 'Neither', 'each', 'singular', 'correct needs is / are → ~~has~~ ~~have~~', '[[Neither of]] = not one of them → singular → ~~are~~'],
+  ['Either of the two dates ___ fine with my family.', 'is', ['has', 'have'], 'are', 'Either', 'Either', 'each', 'singular', 'fine needs is / are → ~~has~~ ~~have~~', '[[Either of]] = one of the two → singular → ~~are~~'],
+];
 </script>
 <script>
 /* ===== Grammar Islands — mini-game engines ===== */
@@ -3355,6 +3409,78 @@ GI.TENSE_SIGNALS = [
         }
       };
       runStep();
+    };
+    next();
+  };
+
+  /* ================= 6b. TRICKY SUBJECTS (Who Decides?): spot the trap → tap who decides → cross out 2, then choose ================= */
+  G.tricky = (area, cfg, api) => {
+    const TR = GI.TRICKY_TRAPS, keys = Object.keys(TR);
+    const md = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<mark>$1</mark>').replace(/~~(.+?)~~/g, '<s>$1</s>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/&lt;b&gt;(.+?)&lt;\/b&gt;/g, '<b>$1</b>');
+    const byTrap = {}; shuffle(cfg.items).forEach(s => (byTrap[s[6]] = byTrap[s[6]] || []).push(s));
+    const firsts = shuffle(keys.filter(k => byTrap[k]).map(k => byTrap[k].shift()));
+    const rest = shuffle(Object.values(byTrap).flat());
+    const rounds = firsts.concat(rest).slice(0, cfg.n || 10); let i = 0, correct = 0;
+    const clean = w => w.replace(/[.,!?'’]+$/, '').replace(/'s$/, '');
+    const next = () => {
+      if (i >= rounds.length) return api.finish({ correct, total: rounds.length });
+      api.progress(i, rounds.length);
+      const [sent, ans, cross2, last, headW, subjW, trap, number, why2, whyLast] = rounds[i]; let step = 1, slipped = false;
+      const words = sent.split(' ');
+      const findSeq = phrase => { const p = phrase.split(' '); for (let k = 0; k + p.length <= words.length; k++) if (p.every((w, j) => clean(words[k + j]) === clean(w))) return p.map((_, j) => k + j); return []; };
+      const subj = findSeq(subjW), head = findSeq(headW);
+      area.innerHTML = `<div class="g-steps3"><span class="on">1 · What trap?</span><span>2 · Who decides?</span><span>3 · Cross 2, choose</span></div><div class="g-instr" id="tk-instr"></div><div class="g-sentence"></div><div id="tk-rule-slot"></div><div class="g-actions" id="tk-actions"></div>`;
+      const box = $('.g-sentence', area), instr = $('#tk-instr', area), actions = $('#tk-actions', area), slot = $('#tk-rule-slot', area);
+      const sb = () => { const d = el('div', 'fc-step-rule'); slot.appendChild(d); return d; };
+      const chips = words.map((w, k) => { const c = el('button', 'g-word' + (w === '___' ? ' blank' : ''), esc(w)); c.type = 'button'; c.dataset.k = k; box.appendChild(c); return c; });
+      const setSteps = () => area.querySelectorAll('.g-steps3 span').forEach((x, n) => { x.className = n + 1 < step ? 'done' : n + 1 === step ? 'on' : ''; });
+      const nextStep = to => { actions.innerHTML = ''; const n = el('button', 'btn primary', 'Next step →'); n.type = 'button'; n.onclick = () => { step = to; run(); }; actions.appendChild(n); };
+      const T = TR[trap];
+      const run = () => {
+        setSteps(); actions.innerHTML = '';
+        if (step === 1) {
+          instr.innerHTML = '🪤 <b>What is the trap in this sentence?</b> Read it, then choose.';
+          const opts = shuffle([trap, ...shuffle(keys.filter(k => k !== trap)).slice(0, 2)]);
+          opts.forEach(k => { const b = el('button', 'btn opt-mini', `${TR[k][0]} ${esc(TR[k][1])}`); b.type = 'button'; b.onclick = () => {
+            const ok = k === trap; if (ok) api.good(); else { slipped = true; api.bad(true); }
+            flashRule(sb(), `<span class="fc-lab">1 · Trap</span> ${ok ? '✓' : `✗ The trap is <b>${T[0]} ${esc(T[1])}</b>.`} ${T[2]}`, ok); nextStep(2); }; actions.appendChild(b); });
+        } else if (step === 2) {
+          instr.innerHTML = '👆 <b>Who decides the verb?</b> Tap the word the verb must agree with.';
+          chips.forEach(c => { if (!c.classList.contains('blank')) c.onclick = () => c.classList.toggle('subj'); });
+          const b = el('button', 'btn primary', 'This one decides'); b.type = 'button';
+          b.onclick = () => {
+            const picked = chips.filter(c => c.classList.contains('subj')).map(c => +c.dataset.k);
+            const ok = picked.length > 0 && picked.every(k => subj.includes(k)) && picked.some(k => head.includes(k));
+            chips.forEach(c => { c.onclick = null; const k = +c.dataset.k; c.classList.toggle('subj', head.includes(k)); if (!subj.includes(k) && !c.classList.contains('blank') && subj.length && k > subj[subj.length - 1] && k < words.indexOf('___')) c.classList.add('covered'); });
+            if (ok) api.good(); else { slipped = true; api.bad(true); }
+            flashRule(sb(), `<span class="fc-lab">2 · Who decides</span> ${ok ? '✓' : '✗'} <b>${esc(subjW)}</b> → <mark>${esc(number)}</mark>.`, ok); nextStep(3);
+          };
+          actions.appendChild(b);
+        } else {
+          let crossed = 0;
+          instr.innerHTML = `✅ <b>${esc(subjW)}</b> → <mark>${esc(number)}</mark>. <b>Cross out 2</b> wrong answers first.`;
+          const all = shuffle([ans, ...cross2, last]);
+          const btns = all.map(o => { const b = el('button', 'btn opt-mini', esc(o)); b.type = 'button'; actions.appendChild(b); return [o, b]; });
+          const finish = (o, b) => {
+            btns.forEach(([, x]) => x.disabled = true); const ok = o === ans;
+            chips.find(c => c.classList.contains('blank')).textContent = ans;
+            b.classList.add(ok ? 'is-right' : 'is-wrong'); if (!ok) btns.find(([x]) => x === ans)[1].classList.add('is-right');
+            if (ok && !slipped) { correct++; api.good(); } else if (ok) api.good(); else { api.bad(); api.miss && api.miss(sent, o, ans); }
+            flashRule(sb(), `<span class="fc-lab">3 · Verb</span> ${ok ? '✓' : `✗ The answer is <b>${esc(ans)}</b>.`} ${md(why2)} → ${md(whyLast)} → <b>${esc(ans)}</b>`, ok);
+            const n = el('button', 'btn primary', 'Next →'); n.type = 'button'; n.onclick = () => { i++; next(); }; actions.appendChild(n);
+          };
+          btns.forEach(([o, b]) => { b.onclick = () => {
+            if (crossed < 2) {
+              if (o === ans) { slipped = true; api.bad(true); instr.innerHTML = `⚠️ Careful — <b>${esc(o)}</b> could be right! Cross out a <b>different</b> one.`; return; }
+              b.disabled = true; b.style.textDecoration = 'line-through'; b.style.opacity = '.45'; crossed++;
+              if (crossed === 2) instr.innerHTML = '🎯 Two left. <b>Now choose</b> the right one.';
+              return;
+            }
+            finish(o, b);
+          }; });
+        }
+      };
+      run();
     };
     next();
   };
@@ -3803,6 +3929,7 @@ GI.TENSE_SIGNALS = [
     // Who Decides?
     { id: 'sva-finger', island: 'sva', name: 'Finger Trick', icon: '👆', engine: 'fingerCover', desc: 'Distractor? → who decides? → choose the verb (W@W method)', cfg: () => { const ex = shuffle(G.SVA_SENT.filter(s => s.extra.length)), other = shuffle(G.SVA_SENT.filter(s => !s.extra.length)); return { n: 8, sentences: ex.slice(0, 5).concat(other.slice(0, 3)) }; } },
     { id: 'sva-extra', island: 'sva', name: 'Finger Trick · Extra Words', icon: '🙈', engine: 'fingerCover', desc: 'accompanied by · in addition to · apart from · besides · rather than · like · no less than', cfg: () => ({ n: 10, sentences: G.SVA_SENT.filter(s => s.extra.length) }) },
+    { id: 'sva-tricky', island: 'sva', name: 'Tricky Subjects', icon: '🪤', engine: 'tricky', desc: 'All but one · neither … nor I · half of · a pair of · the cost of · fish and chips · What … · news · each of', cfg: () => ({ n: 10, items: GI.TRICKY_SPEC }) },
     { id: 'sva-finger2', island: 'sva', name: 'Finger Trick · Hard', icon: '🧠', engine: 'fingerCover', desc: 'Quantity words, or / both, collective nouns, turned-around sentences', cfg: () => ({ n: 8, sentences: G.SVA_SENT.filter(s => !s.extra.length) }) },
     // Count It
     { id: 'count-sorter', island: 'count', name: 'Count Conveyor', icon: '🧺', engine: 'sorter', desc: 'Countable or uncountable? Drag it fast', cfg: () => ({ instr: 'Can you say "one ___, two ___s"? <b>Drag</b> each noun into the right basket.', n: 14, buckets: [{ id: 'c', label: 'Countable', emoji: '🍎', hint: 'a / an, plural' }, { id: 'u', label: 'Uncountable', emoji: '💧', hint: 'some / much, no plural' }], items: [...GI.UNCOUNTABLE.map(w => ({ text: w, bucket: 'u', rule: `no "a ${w}", no plural` })), ...GI.COUNTABLE.map(w => ({ text: w, bucket: 'c', rule: `a ${w}, two ${GI.PLURALS.find(p => p[0] === w)?.[1] || w + 's'}` }))] }) },
