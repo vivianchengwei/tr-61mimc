@@ -362,6 +362,7 @@ u.syn{text-decoration-color:var(--sea)}
 .g-sound-opts{display:flex;flex-direction:column;gap:8px} .g-sound-opt{display:flex;gap:8px;align-items:stretch} .g-sound-opt .opt-mini{flex:1;text-align:left} .g-credit{display:block;font-size:11px;color:var(--muted);margin-top:2px} .spk.big{width:auto;padding:6px 12px;font-size:15px;font-weight:800;margin-top:4px}
 .spk{width:54px;border:2.5px solid var(--line);border-radius:12px;background:var(--sun);font-size:22px;box-shadow:3px 3px 0 var(--shadow)} .spk.playing{animation:pulse2 .7s} @keyframes pulse2{50%{transform:scale(1.15)}}
 @media (max-width:520px){.g-safari{grid-template-columns:1fr}.big-emoji{font-size:72px}}
+u.sig{text-decoration:underline 3px #2f80ed;text-underline-offset:3px;font-weight:800;color:#1d5fbf}
 </style>
 
 <div class="wrap">
@@ -3046,6 +3047,63 @@ GI.WHO_SORT = [
   ['To ___ should I send this card?', 'whom'], ['The chef ___ restaurant won an award is my uncle.', 'whose'], ['The bus ___ goes to the zoo is late.', 'which'], ['The players ___ trained hardest were picked.', 'who'],
   ['The friend with ___ I share a desk is funny.', 'whom'], ['We visited three museums, all of ___ were free.', 'which'], ['The neighbour ___ dog barks all night has moved.', 'whose'], ['Anyone ___ needs help can raise a hand.', 'who'],
 ];
+
+/* ===== Signal Words: every signal word gets its OWN example (2026-12-12) =====
+   **verb** = the tense · __signal__ = the signal word */
+GI.TENSE_SIGNALS = [
+  ['every day', 'sp', 'Mia **walks** to school __every day__.'],
+  ['always', 'sp', 'Grandpa __always__ **reads** the newspaper after breakfast.'],
+  ['usually', 'sp', 'We __usually__ **have** dinner at seven.'],
+  ['often', 'sp', 'It __often__ **rains** in the afternoon in December.'],
+  ['sometimes', 'sp', 'My brother __sometimes__ **forgets** his water bottle.'],
+  ['on Mondays', 'sp', 'Leo **has** swimming lessons __on Mondays__.'],
+  ['twice a week', 'sp', 'The library bus **comes** to our estate __twice a week__.'],
+  ['now', 'pc', 'Please be quiet. The baby **is sleeping** __now__.'],
+  ['right now', 'pc', 'I can\'t talk — I **am doing** my homework __right now__.'],
+  ['at the moment', 'pc', 'Dad **is cooking** dinner __at the moment__.'],
+  ['Look!', 'pc', '__Look!__ The kite **is flying** over the trees.'],
+  ['Listen!', 'pc', '__Listen!__ Someone **is playing** the piano.'],
+  ['yesterday', 'sps', 'We **visited** Grandma __yesterday__.'],
+  ['last week', 'sps', 'Leo **lost** his wallet __last week__.'],
+  ['two days ago', 'sps', 'The parcel **arrived** __two days ago__.'],
+  ['in 2015', 'sps', 'My family **moved** to a new flat __in 2015__.'],
+  ['when I was young', 'sps', 'I **cried** at every injection __when I was young__.'],
+  ['while', 'pcs', 'Mum **was cooking** __while__ Dad **was washing** the car.'],
+  ['at 8 pm last night', 'pcs', '__At 8 pm last night__, we **were watching** a movie.'],
+  ['when the phone rang', 'pcs', 'I **was bathing** __when the phone rang__.'],
+  ['since', 'pp', 'Mia **has lived** in this flat __since__ 2019.'],
+  ['for five years', 'pp', 'Mr Tan **has taught** at our school __for five years__.'],
+  ['already', 'pp', 'I **have** __already__ **finished** my homework.'],
+  ['yet', 'pp', '**Have** you **packed** your bag __yet__?'],
+  ['just', 'pp', 'Oh no! The bus **has** __just__ **left**.'],
+  ['ever', 'pp', '**Have** you __ever__ **tried** durian?'],
+  ['never … before', 'pp', 'I **have** __never__ **seen** snow __before__.'],
+  ['so far', 'pp', 'Leo **has scored** three goals __so far__.'],
+  ['by the time', 'pfp', '__By the time__ we arrived, the show **had started**.'],
+  ['before (two past actions)', 'pfp', 'Mia **had finished** her homework __before__ she went out to play.'],
+  ['after (two past actions)', 'pfp', '__After__ Leo **had eaten** his lunch, he took a nap.'],
+  ['tomorrow', 'fut', 'We **will visit** the zoo __tomorrow__.'],
+  ['next week', 'fut', 'Our school **is going to hold** a sports day __next week__.'],
+  ['soon', 'fut', 'Hurry up! The train **will arrive** __soon__.'],
+  ['I promise', 'fut', '__I promise__ I **will tidy** my room tonight.'],
+  ['in 2040', 'fut', 'Robots **will do** most of the housework __in 2040__.'],
+];
+/* Tense Map cards: every example now shows its signal word; "never" explained on both cards */
+(() => {
+  const T = id => GI.TENSE_NAME(id);
+  T('sp').signals = ['every day', 'always', 'usually', 'often', 'sometimes', 'never (a habit)', 'on Mondays', 'twice a week'];
+  T('sp').ex = ['Mia **walks** to school __every day__.', 'Grandpa __never__ **drinks** coffee at night. (a habit)', 'Water __always__ **boils** at 100 °C. (a fact)', 'The bus **leaves** at 7.30 __every morning__. (a timetable)'];
+  T('pc').ex = ['__Look!__ The baby **is crying**.', 'I **am doing** my homework __now__.', 'We **are flying** to Japan __tomorrow__. (a plan)'];
+  T('sps').ex = ['We **visited** Grandma __yesterday__.', 'He **broke** his arm __last year__.', 'Dinosaurs **lived** millions of years __ago__.'];
+  T('pcs').ex = ['I **was sleeping** __when__ the phone rang.', '__While__ I **was studying**, I suddenly felt sleepy.', '__While__ Mum **was cooking**, Dad **was washing** the car.', '__At 8 pm last night__, we **were watching** TV.'];
+  T('pp').signals = ['since', 'for (+ a period)', 'already', 'yet', 'just', 'ever', 'never … before', 'so far', 'recently'];
+  T('pp').use = T('pp').use.concat(['never: a habit → simple present (He never eats meat). Never up to now → present perfect (I have never seen snow before).']);
+  T('pp').ex = ['She **has lived** here __since__ 2019.', 'I **have** __just__ **lost** my keys — I cannot get in.', 'He **has** __never__ **eaten** durian __before__.', '**Have** you __ever__ **been** to Japan?'];
+  T('ppc').ex = ['They **have been waiting** __for an hour__.', 'It **has been raining** __since noon__.'];
+  T('pfp').ex = ['__By the time__ we arrived, the show **had started**.', 'She **had finished** her homework __before__ she went out.', 'When we reached the stadium, the match **had** __already__ **ended**.'];
+  T('fut').ex = ['__I promise__ I **will help** you.', 'Look at those clouds — it **is going to rain** __soon__.', 'We **are going to visit** Malaysia __next month__.'];
+  T('cond').ex = ['__If__ you **study**, you **will pass**.', '__If__ I **had** wings, I **would fly**.', '__Unless__ it **stops** raining, we **will not go** out.'];
+})();
 </script>
 <script>
 /* ===== Grammar Islands — mini-game engines ===== */
@@ -3350,7 +3408,7 @@ GI.WHO_SORT = [
   /* ================= 10. TENSE GUIDE (rules reference with tabs) ================= */
   G.tenseGuide = (area, cfg, api) => {
     const T = cfg.cards || GI.TENSES; const LB = cfg.labels || ['Form', 'Use it for', 'Signal words', 'Examples']; let cur = 0; const seen = new Set();
-    const mk = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>').replace(/\[\[(.+?)\]\]/g, '<mark>$1</mark>');
+    const mk = s => esc(s).replace(/__(.+?)__/g, '<u class="sig">$1</u>').replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>').replace(/\[\[(.+?)\]\]/g, '<mark>$1</mark>');
     area.innerHTML = `<div class="g-instr">${cfg.intro || '📖 Read each tense card.'} ${cfg.intro ? '' : ' Tap <b>Got it</b> on every card to finish. Come back here whenever a question stumps you.'}</div><div class="tg-tabs"></div><div class="tg-card"></div><div class="g-actions"><button type="button" class="btn" id="tg-prev">← Prev</button><button type="button" class="btn primary" id="tg-got">Got it ✓ · Next →</button></div>`;
     const tabs = $('.tg-tabs', area), card = $('.tg-card', area);
     const render = () => {
@@ -3734,7 +3792,7 @@ GI.WHO_SORT = [
     { id: 'tense-sorter', island: 'verbs', name: 'Tense Sorter', icon: '🏭', engine: 'sorter', desc: 'Drag each sentence into its tense bin', cfg: () => { const ids = GI.shuffle(['sp', 'pc', 'sps', 'pcs', 'pp', 'pfp', 'fut']).slice(0, 4); return { instr: 'Which <b>tense</b> is the sentence in? Find the signal word, then <b>drag</b> the sentence to the right bin.', n: 10, buckets: ids.map(id => { const t = GI.TENSE_NAME(id); return { id, label: t.name, emoji: t.emoji, hint: t.form.split('·')[0] }; }), items: GI.TENSE_Q.filter(q => ids.includes(q[5]) && !q[0].includes('choose carefully')).map(q => { const parts = q[1].split(' / '); let k = 0; const text = q[0].replace(/___/g, () => parts[k++] || ''); return { text, bucket: q[5], rule: `${GI.TENSE_NAME(q[5]).emoji} <b>${GI.TENSE_NAME(q[5]).name}</b> — ${GI.TENSE_NAME(q[5]).form}` }; }) }; } },
     { id: 'lie-rules', island: 'verbs', name: 'Lie or Lay?', icon: '🛏️', engine: 'tenseGuide', desc: 'lie (rest) · lay (put) · lie (untruth) — and the “lay” trap', cfg: () => ({ cards: GI.LIE_CARDS, labels: ['Forms', 'How to', 'Look for', 'Examples'], intro: '📋 Three verbs that look alike. The key question: <b>is something being put down?</b> Read each card and tap <b>Got it</b>.' }) },
     { id: 'lie-sorter', island: 'verbs', name: 'Lie-Lay Sorter', icon: '🛏️', engine: 'sorter', desc: 'Drag each sentence: rest · put · untruth', cfg: () => ({ instr: 'Which meaning? Look for an <b>object</b> (something being put down), then <b>drag</b> the sentence into the right bin.', n: 12, buckets: [{ id: 'rest', label: 'lie = rest / be there', emoji: '😴', hint: 'lie · lay · lain · lying' }, { id: 'put', label: 'lay = put something', emoji: '🫳', hint: 'lay · laid · laid · laying' }, { id: 'untruth', label: 'lie = untruth', emoji: '🤥', hint: 'lie · lied · lied' }], items: GI.LIE_SORT.map(s => ({ text: s[0], bucket: s[1], rule: `<b>${esc(s[0])}</b>` })) }) },
-    { id: 'signal-rush', island: 'verbs', name: 'Signal Words', icon: '🚦', engine: 'quickFire', desc: 'Signal word → tense · with the rule after each answer', cfg: () => ({ instr: 'Which tense does this <b>signal word</b> point to?', untimed: true, n: 12, nOptions: 4, pairs: GI.TENSE_SIGNALS.map(s => [s[0], `${GI.TENSE_NAME(s[1]).emoji} ${GI.TENSE_NAME(s[1]).name}`, s[1]]), explain: p => { const t = GI.TENSE_NAME(p[2]); return `<mark>${esc(p[0])}</mark> → <b>${t.emoji} ${esc(t.name)}</b>: ${esc(t.form)}.<br>${t.use.map(u => '• ' + esc(u)).join('<br>')}<br><i>${t.ex[0].replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</i>`; } }) },
+    { id: 'signal-rush', island: 'verbs', name: 'Signal Words', icon: '🚦', engine: 'quickFire', desc: 'Signal word → tense · with the rule after each answer', cfg: () => ({ instr: 'Which tense does this <b>signal word</b> point to?', untimed: true, n: 12, nOptions: 4, pairs: GI.TENSE_SIGNALS.map(s => [s[0], `${GI.TENSE_NAME(s[1]).emoji} ${GI.TENSE_NAME(s[1]).name}`, s[1]]), explain: p => { const t = GI.TENSE_NAME(p[2]); const ex = (GI.TENSE_SIGNALS.find(s => s[0] === p[0]) || [])[2] || t.ex[0]; return `<mark>${esc(p[0])}</mark> → <b>${t.emoji} ${esc(t.name)}</b>: ${esc(t.form)}.<br><i>${esc(ex).replace(/__(.+?)__/g, '<u class="sig">$1</u>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</i><br>${t.use.map(u => '• ' + esc(u)).join('<br>')}`; } }) },
     { id: 'verbs-rush', island: 'verbs', name: 'Tense Rush', icon: '⚡', engine: 'pairRush', desc: '60 s · match present ↔ past', cfg: () => ({ instr: 'Match each verb with its <b>past tense</b>. Tap one on the left, then its partner on the right.', pairs: GI.VERBS.map(v => [v[0], v[1]]), target: 14 }) },
     { id: 'verbs-memory', island: 'verbs', name: 'Participle Pairs', icon: '🃏', engine: 'lineMatch', desc: 'Draw lines · past ↔ past participle', cfg: () => ({ instr: 'Find the pairs: <b>simple past</b> ↔ <b>past participle</b> (e.g. ate ↔ eaten).', pairs: GI.VERBS.filter(v => v[1] !== v[2]).map(v => [v[1], v[2]]), n: 8 }) },
     detGame('verbs-det', 'verbs', 'Verb Detective', '🔍', 'verb', 'verb (action or being word)', s => `Verbs here: <b>${s.t.join(', ')}</b> — they tell what someone does or is.`),
