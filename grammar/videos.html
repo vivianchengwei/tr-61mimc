@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Grammar videos</title>
+<meta name="claude:search" content="A small video room with three animated grammar lessons for upper-primary pupils: fancy grammar words, the nine tenses on a timeline, and real versus imaginary if-sentences. Pick a lesson, jump to a chapter, and change the speaking speed from 0.5x to 1.5x. Bright island colours, large touch-friendly buttons.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE children / everyday · IDEA the Grammar Islands map's video hut: big screen, chapter chips like island stops
+   PICTURE the video itself, large, at the top · COLOUR sky ground, ink, sun (speed), sea, berry accents
+   TYPE Fredoka + Nunito · LAYOUT title, player full width, speed bar under it, chapters, then lesson cards; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#dff1ff,#0f1c2a);--card:light-dark(#fff,#16283a);--ink:light-dark(#1d2b3a,#eaf3fb);--line:light-dark(#1d2b3a,#9fb7cc);--muted:light-dark(#5d6f82,#a9bccd);--sun:#ffc83d;--sea:#4fb0f0;--berry:#ef476f;--grass:#2fbf71}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(4vw,16px,env(safe-area-inset-right,0px)) 40px max(4vw,16px,env(safe-area-inset-left,0px))}
+h1{font:700 clamp(30px,4.4vw,46px)/1.05 Fredoka,sans-serif;margin:4px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-weight:700;margin:0 0 16px}
+.player{background:#1d2b3a;border:4px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 7px 0 var(--line)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#1d2b3a}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:18px 0 6px}
+.now{font:600 24px Fredoka,sans-serif}
+.speed{display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:5px}
+.speed span{font:700 15px Nunito;color:var(--muted);padding:0 6px 0 8px}
+.speed button{font:600 20px Fredoka,sans-serif;min-width:58px;min-height:46px;border:0;border-radius:13px;background:transparent;color:var(--ink);cursor:pointer}
+.speed button[aria-pressed=true]{background:var(--sun);color:#1d2b3a;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.speed button:focus-visible,.chips button:focus-visible,.lesson:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 26px}
+.chips button{font:600 17px Fredoka,sans-serif;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 13px;cursor:pointer;min-height:44px;white-space:nowrap}
+.chips button .t{color:var(--muted);font-family:Nunito;font-weight:800;font-size:14px;margin-left:6px}
+.chips button.on{background:var(--sea);color:#fff;border-color:var(--line)}
+.chips button.on .t{color:#e6f5ff}
+h2{font:700 26px Fredoka,sans-serif;margin:0 0 12px}
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lesson{display:flex;flex-direction:column;text-align:left;background:var(--card);color:var(--ink);border:4px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);padding:0;overflow:hidden;cursor:pointer;font:inherit}
+.lesson img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:4px solid var(--line);background:#cfe7fb}
+.lesson .in{padding:12px 15px 15px}
+.lesson b{display:block;font:600 22px/1.15 Fredoka,sans-serif}
+.lesson small{display:block;color:var(--muted);font-weight:700;margin-top:4px}
+.lesson[aria-current=true]{outline:5px solid var(--sun);outline-offset:-2px}
+.tag{display:inline-block;font:800 13px Nunito;border-radius:20px;padding:2px 10px;background:var(--berry);color:#fff;margin-top:8px}
+.foot{margin-top:26px;color:var(--muted);font-weight:700;font-size:15px}
+.foot a{color:inherit}
+@media(max-width:760px){.lessons{grid-template-columns:minmax(0,1fr)}.lesson{flex-direction:row}.lesson img{width:42%;aspect-ratio:16/10;border-bottom:0;border-right:4px solid var(--line)}.bar{flex-direction:column;align-items:stretch}.speed{justify-content:space-between}.speed button{min-width:0;flex:1}}
+</style>
+
+</head><body>
+<div class="wrap">
+  <h1>Grammar videos</h1>
+  <p class="sub">Watch, pause, jump to a part — and pick a speaking speed that feels right.</p>
+  <div class="player"><video id="v" controls playsinline preload="metadata"></video></div>
+  <div class="bar">
+    <div class="now" id="now"></div>
+    <div class="speed" role="group" aria-label="Speaking speed"><span>Speed</span>
+      <button data-r="0.5">0.5×</button><button data-r="0.75">0.75×</button><button data-r="1">1×</button><button data-r="1.25">1.25×</button><button data-r="1.5">1.5×</button>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <h2>Lessons</h2>
+  <div class="lessons" id="lessons"></div>
+  <p class="foot">Part of <a href="https://vivianchengwei.github.io/tr-61mimc/grammar/">Grammar Islands</a>. The voice is computer-generated; changing the speed keeps the voice at its normal pitch.</p>
+</div>
+
+<script>
+{
+const L = [
+  { id: 'fancy', title: 'Grammar’s fancy words', blurb: 'subject · object · pronoun · relative pronoun · tense names · past participle', src: 'videos/fancy-words.mp4', poster: 'videos/fancy-words.jpg', dur: 166.7,
+    ch: [['Why fancy words?', 0], ['Subject & object', 20.4], ['Pronouns', 56.3], ['Tense names', 83.6], ['Past participle', 126.4], ['Recap', 144.3]] },
+  { id: 'tense', title: 'The 9 tenses on a timeline', blurb: 'where we stand to look · where the action is', src: 'videos/tenses-timeline.mp4', poster: 'videos/tenses-timeline.jpg', dur: 267.1,
+    ch: [['Two questions', 0], ['Present simple', 29.8], ['Present continuous', 54.9], ['Present perfect', 74.5], ['Past simple', 109], ['Past continuous', 133.7], ['Past perfect', 161.5], ['Future simple', 185.6], ['Future continuous', 208.2], ['Future perfect', 229.6], ['Big picture', 251.3]] },
+  { id: 'if', title: 'Real or imaginary? If-sentences', blurb: 'Type 1 · 2 · 3 · mixed · wish · hidden if · should have', src: 'videos/real-or-imaginary.mp4', poster: 'videos/real-or-imaginary.jpg', dur: 172.4, tag: 'Type 3 is tested most',
+    ch: [['Real or imaginary?', 0], ['Type 1', 26.2], ['Type 2', 42.6], ['Type 3', 59.2], ['Mixed', 85.4], ['Wishes', 99], ['Hidden if', 121.3], ['should / could / must have', 135.1], ['Recap', 155.5]] },
+];
+const v = document.getElementById('v'), chips = document.getElementById('chips'), now = document.getElementById('now'), lessons = document.getElementById('lessons');
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, x) { try { localStorage.setItem(k, x); } catch (e) {} } };
+let rate = parseFloat(store.get('gv-rate')) || 1, cur = null;
+function setRate(r) {
+  rate = r; v.playbackRate = r; v.defaultPlaybackRate = r; v.preservesPitch = true; v.webkitPreservesPitch = true;
+  document.querySelectorAll('.speed button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === r));
+  store.set('gv-rate', r);
+}
+document.querySelectorAll('.speed button').forEach(b => b.onclick = () => setRate(+b.dataset.r));
+function pick(id, startAt, play) {
+  cur = L.find(x => x.id === id) || L[0];
+  if (!v.src.endsWith(cur.src)) { v.src = cur.src; v.poster = cur.poster; }
+  now.textContent = cur.title;
+  chips.innerHTML = '';
+  cur.ch.forEach(([n, t], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; const s = document.createElement('span'); s.className = 't'; s.textContent = mmss(t); b.append(n, s); b.onclick = () => { v.currentTime = t + 0.05; v.play().catch(() => {}); }; chips.appendChild(b); });
+  document.querySelectorAll('.lesson').forEach(c => c.setAttribute('aria-current', c.dataset.id === cur.id));
+  const go = () => { setRate(rate); if (startAt) v.currentTime = startAt; if (play) v.play().catch(() => {}); };
+  if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+  store.set('gv-last', id); if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+}
+v.addEventListener('timeupdate', () => { if (!cur) return; let k = 0; cur.ch.forEach(([, t], i) => { if (v.currentTime >= t - .1) k = i; }); chips.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === k)); });
+v.addEventListener('ratechange', () => { if (Math.abs(v.playbackRate - rate) > .01) setRate(v.playbackRate); });
+lessons.innerHTML = L.map(l => `<button class="lesson" data-id="${l.id}" type="button"><img src="${l.poster}" alt=""><span class="in"><b>${l.title}</b><small>${mmss(l.dur)} · ${l.blurb}</small>${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</span></button>`).join('');
+lessons.querySelectorAll('.lesson').forEach(b => b.onclick = () => { pick(b.dataset.id, 0, true); document.querySelector('.player').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (L.some(l => l.id === id) && (!cur || cur.id !== id)) pick(id, 0, false); });
+const first = location.hash.slice(1); pick(L.some(l => l.id === first) ? first : (store.get('gv-last') || 'fancy'), 0, false);
+}
+</script>
+
+</body></html>
